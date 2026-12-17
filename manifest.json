@@ -1,0 +1,27 @@
+{
+  "name": "ハナスワリアイ｜先生と子どもの話す時間の割合",
+  "short_name": "ハナスワリアイ",
+  "description": "授業のなかの「先生が話す」「子どもが話す・話し合う」「静かに考える」時間の割合を測ります。スマホを先生の胸ポケットに入れて自動で分けるか、見ている人がボタンで記録。1時間の流れを帯グラフにし、先生が話し続けた一番長い時間もわかります。声は録",
+  "id": "/hanasu-wariai/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#4f46e5",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
