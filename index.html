@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ハナスワリアイ｜授業で話していたのは、先生？ 子ども？ その場で割合がわかる</title>
+<meta name="description" content="授業のなかの「先生が話す」「子どもが話す・話し合う」「静かに考える」時間の割合を測ります。スマホを先生の胸ポケットに入れて自動で分けるか、見ている人がボタンで記録。1時間の流れを帯グラフにし、先生が話し続けた一番長い時間もわかります。声は録音せず、大きさだけを端末の中で測ります。">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="ハナスワリアイ｜授業で話していたのは、先生？ 子ども？ その場で割合がわかる">
+<meta property="og:type" content="website">
+<meta property="og:description" content="授業のなかの「先生が話す」「子どもが話す・話し合う」「静かに考える」時間の割合を測ります。スマホを先生の胸ポケットに入れて自動で分けるか、見ている人がボタンで記録。1時間の流れを帯グラフにし、先生が話し続けた一番長い時間もわかります。声は録音せず、大きさだけを端末の中で測ります。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ハナスワリアイ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#4f46e5}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input[type=checkbox],.ck input[type=radio]{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.big3 button{border-radius:20px;padding:22px 10px;font-weight:900;font-size:20px;color:#fff;background:var(--c);opacity:.5;border:5px solid transparent}.big3 button.on{opacity:1;border-color:#fde047;transform:scale(1.02)}.big3 small{display:block;font-size:13px;font-weight:700}
+.tl{display:flex;height:46px;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}.tl i{display:block;min-width:0}.ax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.pct{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pct div{border-radius:14px;padding:8px;text-align:center;color:#fff;background:var(--c);font-weight:800}.pct b{display:block;font-size:30px;line-height:1.2}.clk{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;text-align:center}
+.mt{height:18px;border-radius:9px;background:var(--bg);overflow:hidden;position:relative;margin:8px 0}.mt i{display:block;height:100%;background:var(--a)}.mt u{position:absolute;top:0;bottom:0;width:3px;background:#111}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">割</div><div>ハナスワリアイ<small>先生と子どもの話す時間の割合</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+/* ===== 共通：画面の小道具（appStart・data-b のつなぎこみ・data-act） ===== */
+const APP={o:null,pd:false,pend:false,on:false};let S={};
+const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const t5=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?pad2(+m[1])+':'+m[2]:''};
+const tmin=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const seg1=(o,k)=>o==null?undefined:k[0]==='#'?o.find(x=>x.id===k.slice(1)):o[k];
+function getP(p){return p.split('.').reduce(seg1,S)}
+function setP(p,v){const a=p.split('.');const k=a.pop();const o=a.reduce(seg1,S);if(o)o[k]=v}
+function save(){try{const t=JSON.stringify(S);if(APP.o.write)APP.o.write(t);else localStorage.setItem(APP.o.key,t)}catch(e){toast('保存できませんでした（端末の空きが足りないかもしれません）')}}
+const F=(lab,html)=>`<label class="fld"><span>${lab}</span>${html}</label>`;
+const I=(p,o={})=>`<input class="inp ${o.c??(o.t==='date'||o.t==='time'?'':'w100')}" type="${o.t||'text'}" data-b="${p}" ${o.r?'data-r="1"':''} value="${esc(o.t==='time'?t5(getP(p)):getP(p)??'')}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.x||''}>`;
+const TA=(p,o={})=>`<textarea class="inp" data-b="${p}" ${o.r?'data-r="1"':''} style="min-height:${o.h||70}px" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>${esc(getP(p)??'')}</textarea>`;
+const OPT=(L,v)=>L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`}).join('');
+const SEL=(p,L,o={})=>`<select class="inp ${o.c||''}" data-b="${p}" ${o.n?'data-n="1"':''} ${o.r===0?'':'data-r="1"'} ${o.x||''}>${OPT(L,getP(p))}</select>`;
+const CK=(p,lab,o={})=>`<label class="ck"><input type="checkbox" data-b="${p}" ${o.r===0?'':'data-r="1"'} ${getP(p)?'checked':''}>${lab}</label>`;
+const SEG=(p,L)=>`<div class="seg">${L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];const on=String(getP(p)??'')===String(a);return `<button data-set="${p}" data-val="${esc(a)}" class="${on?'on':''}" aria-pressed="${on}">${esc(b)}</button>`}).join('')}</div>`;
+const B=(act,lab,c='')=>`<button class="btn ${c}" data-act="${esc(act)}">${lab}</button>`;
+const X=(act,l='消す')=>`<button class="xbtn" data-act="${esc(act)}" aria-label="${l}">×</button>`;
+function render(){const o=APP.o;const ae=document.activeElement;const fk=ae&&ae!==document.body&&(ae.dataset?.b||ae.id);const ss=ae?.tagName==='TEXTAREA'||ae?.type==='text'||ae?.type==='search'?ae.selectionStart:null;
+ $('#tabs').innerHTML=(o.tabs||[]).map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('');
+ $('#main').innerHTML=(o.views[S.tab]||Object.values(o.views)[0])();
+ if(fk){const e=$$('[data-b]',$('#main')).find(x=>x.dataset.b===fk)||document.getElementById(fk);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(ss!=null)try{e.setSelectionRange(ss,ss)}catch(x){}}}
+ o.after?.()}
+/* 入力のあとの書きなおしは、ボタンを押している途中なら離すまで待つ（押したボタンが消えないように） */
+function later(){APP.pend=true;setTimeout(()=>{if(!APP.pd&&APP.pend){APP.pend=false;render()}},0)}
+function appStart(o){APP.o=o;S=o.def();try{const j=JSON.parse((o.raw!==undefined?o.raw:localStorage.getItem(o.key))||'null');if(j&&j.v===S.v)S={...S,...j}}catch(e){}
+ o.init?.();
+ if(APP.on)return render();APP.on=true;
+ document.addEventListener('pointerdown',()=>{APP.pd=true},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{APP.pd=false;if(APP.pend)setTimeout(()=>{if(APP.pend){APP.pend=false;render()}},20)},true));
+ document.addEventListener('click',e=>{const t=e.target;let el;
+  if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();scrollTo(0,0);return}
+  if(el=t.closest('[data-set]')){const cur=getP(el.dataset.set);setP(el.dataset.set,typeof cur==='number'?+el.dataset.val:el.dataset.val);APP.o.chg?.(el.dataset.set,el.dataset.val);save();render();return}
+  if((el=t.closest('[data-act]'))&&!el.disabled){const a=el.dataset.act.split(':');const f=APP.o.act[a[0]];if(f)f(...a.slice(1),el)}});
+ document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.b){let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number'||t.type==='range'||t.dataset.n)v=v===''?'':+v;setP(t.dataset.b,v);APP.o.chg?.(t.dataset.b,v);save();if(t.dataset.r)later()}else APP.o.change?.(t,e)});
+ document.addEventListener('input',e=>APP.o.input?.(e.target,e));
+ $('#logo').onclick=()=>{S.tab=(o.tabs&&o.tabs[0]||[])[0]||S.tab;render()};
+ render();registerSW()}
+
+const K={t:['先生が話す','#4f46e5'],s:['子どもが話す','#f97316'],q:['静かに考える・書く','#0d9488']};
+const def=()=>({v:1,tab:'go',md:'m',c:'',th:{q:0.012,t:0.07},goal:50,L:[],run:null});
+let MIC=null;const VW={k:'',n:0};
+const now=()=>Date.now();const mmss=s=>{s=Math.max(0,Math.round(s));return `${Math.floor(s/60)}:${pad2(s%60)}`};
+/* seg：[区分, 秒] をつないだもの */
+const cur=()=>{const R=S.run;if(!R)return null;const g=R.g.map(x=>x.slice());if(g.length&&!R.p)g[g.length-1][1]+=(now()-R.t)/1000;return g};
+const tot=g=>{const o={t:0,s:0,q:0};g.forEach(([k,n])=>o[k]+=n);return o};
+function stat(g){const o=tot(g),a=sum(Object.values(o))||1;let mx=0,c=0,tn=0,at=0,x=0,mxAt=0;/* 5秒より短い切れ目はつながっているとみる */let gap=0;g.forEach(([k,n])=>{if(k==='t'){if(gap>5||c===0){c=0;at=x}c+=n+(c?gap:0);gap=0;if(c>mx){mx=c;mxAt=at}}else gap+=n;x+=n});let p='';g.forEach(([k,n])=>{if(k==='s'&&n>=1&&p!=='s')tn++;if(n>=1)p=k});return {o,a,pc:{t:Math.round(o.t/a*100),s:Math.round(o.s/a*100),q:Math.max(0,100-Math.round(o.t/a*100)-Math.round(o.s/a*100))},mx,mxAt,tn}}
+const merge=g=>{const o=[];g.forEach(([k,n])=>{if(n<=0)return;const l=o.at(-1);if(l&&l[0]===k)l[1]+=n;else o.push([k,n])});return o};
+const bar=g=>{const a=sum(g.map(x=>x[1]))||1;return `<div class="tl" role="img" aria-label="話す時間の流れ">${merge(g).map(([k,n])=>`<i style="width:${n/a*100}%;background:${K[k][1]}" title="${K[k][0]} ${mmss(n)}"></i>`).join('')}</div><div class="ax"><span>0分</span><span>${Math.round(a/120)}分</span><span>${Math.round(a/60)}分</span></div>`};
+const pct=s=>`<div class="pct">${Object.entries(K).map(([k,v])=>`<div style="--c:${v[1]}"><b>${s.pc[k]}%</b>${v[0]}<br><small>${mmss(s.o[k])}</small></div>`).join('')}</div>`;
+const tip=s=>{const L=[];if(s.mx>=600)L.push(`先生の話が ${Math.round(s.mx/60)}分 続いた所がありました（${Math.round(s.mxAt/60)}分ごろから）。途中に「となりと30秒」を入れると、切れ目ができます。`);if(s.pc.t>S.goal)L.push(`先生が話す時間は、めあての${S.goal}%より ${s.pc.t-S.goal}% 多めでした。`);else L.push(`先生が話す時間は、めあての${S.goal}%の中におさまりました。`);if(s.pc.q<5&&s.a>1200)L.push('静かに考える時間が短めでした。書く・考える時間を先に決めておくのも手です。');return L};
+const VIEWS={go(){const R=S.run,g=cur();return `<div class="card">${!R?`<h2>はかりかた</h2>${SEG('md',[['m','マイクで自動'],['b','ボタンで記録']])}<p class="small muted" style="margin:10px 0">${S.md==='m'?'スマホを<b>先生の胸ポケット</b>か首から下げて使います。近くの大きい声＝先生、遠くの声＝子ども、と分けます。<b>声は録音しません。</b>大きさの数字だけを使います。':'参観している人や、あとから授業のビデオを見る人向け。話している人が変わったらボタンを押します。キーボードの 1・2・3 でもできます。'}</p>${F('授業の名前',I('c',{ph:'例：2年1組 数学 一次関数'}))}<div class="row">${B('start','▶ はじめる','main')}${S.md==='m'?B('cal','声の大きさを合わせる（はじめに1回）',''):''}${S.L.length?'':B('demo','例を見る','ghost')}</div>`:`<div class="clk" id="clk">${mmss(sum(g.map(x=>x[1])))}</div>${R.p?'<p style="text-align:center" class="b">とまっています</p>':''}<div class="big3">${Object.entries(K).map(([k,v],i)=>`<button data-act="k:${k}" style="--c:${v[1]}" class="${R.g.at(-1)?.[0]===k?'on':''}" ${R.m==='m'?'disabled':''}>${v[0]}${R.m==='b'?`<small>キー ${i+1}</small>`:''}</button>`).join('')}</div>${R.m==='m'?'<div class="mt"><i id="lv"></i><u id="u1"></u><u id="u2"></u></div>':''}<div id="live">${live(g)}</div><div class="row" style="justify-content:center;margin-top:12px">${B('pause',R.p?'▶ つづける':'⏸ とめる','')}${B('stop','■ おわる','main')}</div>${R.m==='m'?'<p class="small muted" style="text-align:center">画面がついている間だけ測れます。明るさを下げて、消えないようにしてあります。</p>':''}`}</div>`},
+ his(){const L=S.L.slice().reverse();return L.length?`<div class="card"><h2>先生が話す割合のうつりかわり</h2>${trend()}<div class="row"><label class="ck">めあて：先生が話すのは ${I('goal',{t:'number',c:'w4',r:1,x:'min="10" max="90"'})} %まで</label>${B('csv','CSV','sm ghost')}</div></div>`+L.map(x=>{const s=stat(x.g);return `<div class="card"><h2>${esc(x.c||'授業')} <span class="sub">${jpD(x.d)}・${Math.round(s.a/60)}分・${x.m==='m'?'マイク':'ボタン'}</span><span class="r">${B('pr:'+x.id,'印刷','sm ghost')}${X('rm:'+x.id)}</span></h2>${bar(x.g)}${pct(s)}<p class="small">先生が続けて話した一番長い時間 <b>${mmss(s.mx)}</b>　子どもの声に切りかわった回数 <b>${s.tn}回</b></p>${tip(s).map(t=>`<div class="small">・${t}</div>`).join('')}<textarea class="inp" data-b="L.#${x.id}.n" placeholder="ふりかえり・次にためすこと" style="min-height:50px;margin-top:8px">${esc(x.n||'')}</textarea></div>`}).join(''):'<div class="empty">まだ記録がありません</div>'}};
+const live=g=>{const s=stat(g);return g.length?bar(g)+pct(s):''};
+function trend(){const L=S.L.slice(-12);const W=640,H=150;const bw=Math.min(46,(W-40)/L.length-8);return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${L.map((x,i)=>{const s=stat(x.g);const X=36+i*((W-40)/L.length);let y=H-22;return ['t','s','q'].map(k=>{const h=s.pc[k]/100*(H-34);y-=h;return `<rect x="${X}" y="${y}" width="${bw}" height="${h}" fill="${K[k][1]}"/>`}).join('')+`<text x="${X+bw/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--muted)">${parseD(x.d).getMonth()+1}/${parseD(x.d).getDate()}</text><text x="${X+bw/2}" y="${H-28}" font-size="12" font-weight="800" text-anchor="middle" fill="#fff">${s.pc.t}</text>`}).join('')}<line x1="30" x2="${W}" y1="${H-22-S.goal/100*(H-34)}" y2="${H-22-S.goal/100*(H-34)}" stroke="var(--text)" stroke-dasharray="5 4"/><text x="2" y="${H-18-S.goal/100*(H-34)}" font-size="11" fill="var(--muted)">${S.goal}%</text></svg>`}
+/* マイク：80msごとに大きさ（RMS）だけを見る。録音しない */
+async function micOn(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const C=window.AudioContext||window.webkitAudioContext;const ac=new C();await ac.resume();const an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(st).connect(an);MIC={st,ac,an,b:new Float32Array(2048),h:[]};try{MIC.wl=await navigator.wakeLock?.request('screen')}catch(e){}return true}catch(e){toast(e.name==='NotAllowedError'?'マイクの使用を許可してください':'マイクを使えませんでした');return false}}
+function micOff(){if(!MIC)return;MIC.st.getTracks().forEach(t=>t.stop());MIC.ac.close();MIC.wl?.release?.();MIC=null}
+function lev(){MIC.an.getFloatTimeDomainData(MIC.b);let s=0;for(const v of MIC.b)s+=v*v;return Math.sqrt(s/MIC.b.length)}
+/* 判定：直前1秒の大きいほうから2割目の値。声は途切れるので、すぐには切りかえない */
+function judge(h,th){const a=h.slice().sort((x,y)=>y-x);const v=a[Math.floor(a.length*.2)]||0;return v>=th.t?'t':v>=th.q?'s':'q'}
+function put(k,t=now()){const R=S.run;if(!R||R.p)return;const l=R.g.at(-1);if(l){l[1]+=(t-R.t)/1000}R.t=t;if(!l||l[0]!==k)R.g.push([k,0])}
+function tick(){if(S.run&&!S.run.p&&MIC){const v=lev();MIC.h.push(v);if(MIC.h.length>12)MIC.h.shift();const k=judge(MIC.h,S.th);if(k===VW.k)VW.n++;else{VW.k=k;VW.n=1}/* 先生→0.4秒、ほかは1.2秒続いたら切りかえ */const need=k==='t'?5:15;if(S.run.g.at(-1)?.[0]!==k&&VW.n>=need)put(k,now()-(VW.n-1)*80);const e=$('#lv');if(e){const w=x=>Math.min(100,Math.sqrt(x/0.3)*100);e.style.width=w(v)+'%';$('#u1').style.left=w(S.th.q)+'%';$('#u2').style.left=w(S.th.t)+'%'}}}
+setInterval(tick,80);let lastDraw=0,lastSave=0;setInterval(()=>{if(!S.run||S.tab!=='go')return;const g=cur();const c=$('#clk');if(c){c.textContent=mmss(sum(g.map(x=>x[1])));$('#live').innerHTML=live(g);$$('.big3 button').forEach((b,i)=>b.classList.toggle('on',Object.keys(K)[i]===S.run.g.at(-1)?.[0]))}if(now()-lastSave>10000){lastSave=now();save()}},500);
+const ACT={async start(){if(S.md==='m'){if(!await micOn())return;VW.k='';VW.n=0}S.run={m:S.md,c:S.c,d:today(),t:now(),g:[[S.md==='m'?'q':'t',0]],p:false};save();render()},k(k){if(S.run?.m!=='b')return;if(S.run.p)return toast('とまっています');put(k);save();render()},pause(){const R=S.run;if(R.p){if(R.m==='m'&&!MIC)return micOn().then(o=>{if(o){R.p=false;R.t=now();save();render()}});R.p=false;R.t=now()}else{put(R.g.at(-1)[0]);R.p=true}save();render()},
+ stop(){const R=S.run;if(!R.p)put(R.g.at(-1)[0]);micOff();const g=merge(R.g).map(([k,n])=>[k,Math.round(n*10)/10]).filter(x=>x[1]>0);S.run=null;if(sum(g.map(x=>x[1]))>=5){S.L.push({id:uid(),c:R.c,d:R.d,m:R.m,g,n:''});S.tab='his'}else toast('短すぎたので、残していません');save();render()},
+ async cal(){if(!await micOn())return;const step=async(t,sec)=>{const V=[];const p=dialogOpen('声の大きさを合わせる',`<p style="font-size:19px;font-weight:800;text-align:center">${t}</p><div class="mt"><i id="cl"></i></div><p style="text-align:center" class="clk" id="cs">${sec}</p>`,[['やめる','ghost','close']]);let stop=false;p.then(()=>stop=true);const e=now()+sec*1000;while(now()<e&&!stop){const v=lev();V.push(v);$('#cl').style.width=Math.min(100,Math.sqrt(v/0.3)*100)+'%';$('#cs').textContent=Math.ceil((e-now())/1000);await new Promise(r=>setTimeout(r,80))}if(stop)return null;$('#dlg').close();V.sort((a,b)=>b-a);return V[Math.floor(V.length*.2)]};const a=await step('そのまま静かにしてください',4);if(a==null)return micOff();const b=await step('授業のときの声で話しつづけてください<br><small>「今日は、一次関数のグラフについて考えます…」</small>',6);micOff();if(b==null)return;if(b<a*3||b<.004)return dialogOpen('うまく合いませんでした','<p>まわりの音と、先生の声の差が小さすぎました。スマホを口に近い所（胸ポケット・首から下げる）にして、もう一度ためしてください。</p>');S.th={q:Math.max(a*1.8,b*.08),t:b*.45};save();render();toast('合わせました')},
+ rm(id){const i=S.L.findIndex(x=>x.id===id),o=S.L.splice(i,1)[0];save();render();toast('消しました','もどす',()=>{S.L.splice(i,0,o);save();render()})},csv(){downloadCSV('話す割合.csv',[['日付','授業','分','先生%','子ども%','静か%','先生が続けて話した最長（秒）','子どもへの切りかわり','メモ'],...S.L.map(x=>{const s=stat(x.g);return [x.d,x.c,Math.round(s.a/60),s.pc.t,s.pc.s,s.pc.q,Math.round(s.mx),s.tn,x.n||'']})])},
+ pr(id){const x=S.L.find(x=>x.id===id),s=stat(x.g);printHTML(`<h2 style="margin:0">授業の話す時間の割合　${esc(x.c)}</h2><p>${jpD(x.d)}　${Math.round(s.a/60)}分</p><div style="display:flex;height:16mm;border:.3mm solid #333;-webkit-print-color-adjust:exact;print-color-adjust:exact">${merge(x.g).map(([k,n])=>`<i style="width:${n/s.a*100}%;background:${K[k][1]}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:9pt"><span>0分</span><span>${Math.round(s.a/60)}分</span></div><table style="font-size:13pt;margin:5mm 0;border-collapse:collapse">${Object.entries(K).map(([k,v])=>`<tr><td style="padding:1mm 4mm"><i style="display:inline-block;width:5mm;height:5mm;background:${v[1]};-webkit-print-color-adjust:exact;print-color-adjust:exact"></i> ${v[0]}</td><td style="padding:1mm 4mm;text-align:right"><b>${s.pc[k]}%</b></td><td>${mmss(s.o[k])}</td></tr>`).join('')}</table><p>先生が続けて話した一番長い時間：<b>${mmss(s.mx)}</b>　／　子どもの声に切りかわった回数：<b>${s.tn}回</b></p>${tip(s).map(t=>`<div>・${t}</div>`).join('')}<h3>ふりかえり</h3><div style="border:.3mm solid #999;min-height:45mm;padding:3mm;white-space:pre-wrap">${esc(x.n||'')}</div>${x.m==='m'?'<p style="font-size:8.5pt">マイクの音の大きさで分けた、めやすの値です。</p>':''}`,'A4 portrait','15mm')},
+ demo(){const mk=(n,a)=>{const g=[];for(let i=0;i<n;i++)a.forEach(([k,x])=>g.push([k,x+((i*37+x)%40)]));return g};S.L=[[21,'2-1 数学 連立方程式',mk(6,[['t',330],['s',70],['q',40]])],[12,'2-1 数学 一次関数①',mk(7,[['t',210],['s',95],['q',60]])],[3,'2-1 数学 一次関数②',mk(8,[['t',120],['s',130],['q',75]])]].map(x=>({id:uid(),d:addD(today(),-x[0]),c:x[1],m:'b',g:x[2],n:''}));S.tab='his';save();render()}};
+appStart({key:'hanasu-wariai.v1',def,tabs:[['go','はかる'],['his','記録']],views:VIEWS,act:ACT,init(){if(S.run&&!S.run.p){/* 途中で閉じたとき：最後に保存した所で止めておく */S.run.p=true}}});
+document.addEventListener('keydown',e=>{if(S.run?.m==='b'&&S.tab==='go'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const k=Object.keys(K)[+e.key-1];if(k)ACT.k(k)}});
+</script>
+</body>
+</html>
